@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMİR AKTAR BAHARAT - Ödeme ve IBAN Bilgileri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        brand: ['Cinzel', 'Cormorant Garamond', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070605',
+                        obsidianCard: '#0F0D0A',
+                        creamIvory: '#F6EFE2',
+                        spiceGold: '#D4A559',
+                        spiceGoldLight: '#E8C47E',
+                        spiceGoldDark: '#9E7534',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Mat siyah / obsidyen arka plan ve sıcak altın ambient parlaması */
+        body {
+            background-color: #070605;
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(212, 165, 89, 0.16) 0%, rgba(158, 117, 52, 0.05) 38%, transparent 65%),
+                radial-gradient(circle at 12% 88%, rgba(212, 165, 89, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(212, 165, 89, 0.07) 0%, transparent 45%),
+                linear-gradient(170deg, #0B0907 0%, #070605 55%, #040302 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Lüks Koyu Obsidyen Buzlu Cam Kart */
+        .spice-card {
+            background: rgba(15, 13, 10, 0.86);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 165, 89, 0.35);
+            box-shadow: 
+                0 28px 65px rgba(0, 0, 0, 0.88),
+                0 0 38px rgba(212, 165, 89, 0.10),
+                inset 0 1px 0 rgba(246, 239, 226, 0.09);
+        }
+
+        /* Kopyalanabilir Bilgi Kutucukları */
+        .copy-box {
+            background: rgba(9, 8, 6, 0.85);
+            border: 1px solid rgba(212, 165, 89, 0.24);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .copy-box:hover {
+            background: rgba(24, 20, 14, 0.96);
+            border-color: rgba(212, 165, 89, 0.82);
+            box-shadow: 0 0 24px rgba(212, 165, 89, 0.18);
+            transform: translateY(-1.5px);
+        }
+
+        .copy-box:active {
+            transform: scale(0.986);
+        }
+
+        /* Alıcı İsim Vurgu Kutusu */
+        .recipient-box {
+            background: linear-gradient(135deg, rgba(212, 165, 89, 0.11) 0%, rgba(12, 10, 8, 0.92) 100%);
+            border: 1px solid rgba(212, 165, 89, 0.36);
+        }
+
+        /* Kopyalama Anındaki Aktif Altın Parlama Durumu */
+        .copy-box.copied-active {
+            border-color: #E8C47E;
+            background: rgba(212, 165, 89, 0.16);
+            box-shadow: 0 0 28px rgba(212, 165, 89, 0.30);
+        }
+
+        /* İnce Altın Ayırıcı Çizgi */
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 89, 0.65), transparent);
+        }
+    </style>
+</head>
+<body class="text-[#F6EFE2] flex flex-col items-center justify-center p-4 sm:p-7 antialiased selection:bg-[#D4A559] selection:text-[#070605] relative">
+
+    <!-- Arka Plan İnce Botanik & Baharat Çizgi Deseni -->
+    <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-30" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="botanical-grid" width="90" height="90" patternUnits="userSpaceOnUse">
+                <!-- İnce elmas ve yaprak çizgi dokusu -->
+                <path d="M 45 6 L 84 45 L 45 84 L 6 45 Z" fill="none" stroke="rgba(212, 165, 89, 0.08)" stroke-width="0.8"/>
+                <path d="M 45 35 C 50 40, 50 50, 45 55 C 40 50, 40 40, 45 35 Z" fill="none" stroke="rgba(212, 165, 89, 0.12)" stroke-width="0.8"/>
+                <circle cx="45" cy="45" r="1.2" fill="rgba(212, 165, 89, 0.18)"/>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#botanical-grid)"/>
+    </svg>
+
+    <!-- Üst Merkez Ambient Altın Işık -->
+    <div class="fixed -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[280px] rounded-full bg-[#D4A559]/12 blur-3xl pointer-events-none z-0"></div>
+
+    <!-- Ana İçerik Kapsayıcısı -->
+    <div class="relative z-10 w-full max-w-lg flex flex-col items-center">
+
+        <!-- Üst Merkez: EMİR AKTAR BAHARAT Özel Gömülü SVG Logo -->
+        <header class="mb-4 sm:mb-6 flex flex-col items-center select-none w-full">
+            <svg class="w-full max-w-[330px] sm:max-w-[385px] h-auto drop-shadow-[0_12px_30px_rgba(0,0,0,0.85)]" viewBox="0 0 520 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EMİR AKTAR BAHARAT Logo">
+                <defs>
+                    <!-- Metalik Altın Gradyan -->
+                    <linearGradient id="aktarGold" x1="120" y1="30" x2="400" y2="310" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F0CE88"/>
+                        <stop offset="45%" stop-color="#D4A559"/>
+                        <stop offset="100%" stop-color="#9B712E"/>
+                    </linearGradient>
+
+                    <!-- Havan Ahşap/Altın Gölgelendirme -->
+                    <linearGradient id="mortarBodyGrad" x1="220" y1="115" x2="335" y2="175" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#E7C27B"/>
+                        <stop offset="55%" stop-color="#C49245"/>
+                        <stop offset="100%" stop-color="#6B4A1B"/>
+                    </linearGradient>
+
+                    <!-- İncelen Yatay Altın Çizgi Gradyanı -->
+                    <linearGradient id="taperLineLeft" x1="35" y1="0" x2="145" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#D4A559" stop-opacity="0"/>
+                        <stop offset="100%" stop-color="#D4A559" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="taperLineRight" x1="375" y1="0" x2="485" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#D4A559" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#D4A559" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Üst Altın Hilal Kemeri -->
+                <path d="M 152 132 A 112 96 0 0 1 368 132 A 112 90 0 0 0 152 132 Z" fill="url(#aktarGold)"/>
+
+                <!-- Sol İki Stilize Altın Bitki Yaprağı -->
+                <g id="herbal-leaves">
+                    <!-- Üst Yaprak -->
+                    <path d="M 224 140 C 202 132, 192 114, 198 92 C 216 102, 226 120, 224 140 Z" fill="url(#aktarGold)"/>
+                    <path d="M 223 139 C 213 124, 206 111, 200 96" stroke="#070605" stroke-width="1.8" stroke-linecap="round"/>
+
+                    <!-- Alt Yatay Yaprak -->
+                    <path d="M 236 164 C 205 164, 178 154, 156 135 C 184 128, 212 136, 236 164 Z" fill="url(#aktarGold)"/>
+                    <path d="M 233 163 C 208 152, 185 144, 161 136" stroke="#070605" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+
+                <!-- Sağ Havan ve Havan Eli (Mortar & Pestle) -->
+                <g id="mortar-pestle">
+                    <!-- Havan Eli (Pestle) -->
+                    <path d="M 268 136 L 308 92 C 313 86, 323 87, 328 92 C 333 97, 333 106, 327 111 L 292 138 Z" fill="url(#aktarGold)"/>
+                    <!-- Havan Eli Topuz Çizgisi -->
+                    <path d="M 304 96 C 311 98, 318 104, 321 112" stroke="#070605" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Havan Üst Ağız Çemberi -->
+                    <ellipse cx="285" cy="127" rx="51" ry="12" fill="url(#aktarGold)"/>
+                    <!-- Havan İç Boşluğu -->
+                    <ellipse cx="285" cy="127" rx="40" ry="7.5" fill="#17120B"/>
+                    <!-- Havan Eli İç Kesit Devamı -->
+                    <path d="M 271 132 L 295 113 L 306 123 L 291 134 Z" fill="url(#aktarGold)"/>
+
+                    <!-- Havan Gövdesi -->
+                    <path d="M 234 127 C 234 156, 252 172, 285 172 C 318 172, 336 156, 336 127 C 324 136, 305 139, 285 139 C 265 139, 246 136, 234 127 Z" fill="url(#mortarBodyGrad)"/>
+
+                    <!-- Havan Gövde İnce Ahşap/Altın Gölgelendirme Çizgileri -->
+                    <path d="M 244 143 C 258 148, 274 149, 290 148" stroke="#070605" stroke-width="1.3" stroke-opacity="0.45" stroke-linecap="round"/>
+                    <path d="M 250 154 C 264 158, 278 159, 294 158" stroke="#070605" stroke-width="1.3" stroke-opacity="0.45" stroke-linecap="round"/>
+
+                    <!-- Havan Alt Taban Kaidesi -->
+                    <path d="M 256 171 L 314 171 L 310 179 C 296 182, 274 182, 260 179 Z" fill="url(#aktarGold)"/>
+                </g>
+
+                <!-- Ana Marka Başlığı: EMİR AKTAR -->
+                <text x="260" y="232" text-anchor="middle" font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="52" letter-spacing="2.5" fill="#F6EFE2">
+                    EMİR AKTAR
+                </text>
+
+                <!-- Alt Başlık: BAHARAT ve Yanlarındaki İncelen Altın Çizgiler -->
+                <line x1="35" y1="266" x2="122" y2="266" stroke="url(#taperLineLeft)" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="260" y="276" text-anchor="middle" font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="30" letter-spacing="11" fill="url(#aktarGold)">
+                    BAHARAT
+                </text>
+                <line x1="398" y1="266" x2="485" y2="266" stroke="url(#taperLineRight)" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- En Alt Simetrik Çift Yaprak Motifi ve Yan Çizgiler -->
+                <line x1="88" y1="305" x2="225" y2="305" stroke="url(#taperLineLeft)" stroke-width="1.8" stroke-linecap="round"/>
+                <g id="bottom-ornament-leaves">
+                    <!-- Sol Yaprak -->
+                    <path d="M 258 316 C 244 313, 236 303, 238 291 C 250 295, 257 304, 258 316 Z" fill="url(#aktarGold)"/>
+                    <path d="M 256 314 C 250 306, 245 299, 240 293" stroke="#070605" stroke-width="1.3" stroke-linecap="round"/>
+                    <!-- Sağ Yaprak -->
+                    <path d="M 262 316 C 276 313, 284 303, 282 291 C 270 295, 263 304, 262 316 Z" fill="url(#aktarGold)"/>
+                    <path d="M 264 314 C 270 306, 275 299, 280 293" stroke="#070605" stroke-width="1.3" stroke-linecap="round"/>
+                </g>
+                <line x1="295" y1="305" x2="432" y2="305" stroke="url(#taperLineRight)" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        </header>
+
+        <!-- Obsidyen & Altın Banka Hesap Bilgileri Kartı -->
+        <main class="w-full spice-card rounded-3xl p-4 sm:p-6">
+            
+            <!-- Üst Bilgilendirme Satırı -->
+            <div class="flex items-center justify-between mb-4 px-0.5">
+                <span class="font-brand text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#D4A559] flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#D4A559] animate-pulse shadow-[0_0_8px_#D4A559]"></span>
+                    Banka Hesap Bilgileri
+                </span>
+                <span class="text-[11px] text-[#F6EFE2]/60">Dokunarak kopyalayın</span>
+            </div>
+
+            <!-- ==================== 1. ALICI: ŞENOL AKAY (GARANTİ BANKASI) ==================== -->
+            <section aria-label="1. Hesap Bilgileri - Şenol Akay" class="flex flex-col gap-2.5">
+                
+                <!-- Üstte Kopyalanabilir Alıcı Adı: ŞENOL AKAY -->
+                <button 
+                    type="button"
+                    id="btn-name-1"
+                    onclick="handleCopy('ŞENOL AKAY', 'Alıcı adı (Şenol Akay) kopyalandı', 'btn-name-1', 'badge-name-1')"
+                    class="copy-box recipient-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4A559]/60"
+                    aria-label="Alıcı Adı Soyadı Şenol Akay Bilgisini Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A559]">
+                                ALICI AD SOYAD
+                            </span>
+                            <span id="badge-name-1" class="hidden text-[11px] font-bold text-[#070605] bg-[#E8C47E] px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block text-base sm:text-[17px] font-bold text-[#F6EFE2] tracking-wide group-hover:text-white transition-colors">
+                            ŞENOL AKAY
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-[#14110C] border border-[#D4A559]/35 group-hover:border-[#D4A559] group-hover:bg-[#D4A559] flex items-center justify-center text-[#D4A559] group-hover:text-[#070605] transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- Altta Kopyalanabilir Garanti Bankası IBAN -->
+                <button 
+                    type="button"
+                    id="btn-iban-1"
+                    onclick="handleCopy('TR490006200100500006888604', 'Garanti Bankası IBAN kopyalandı', 'btn-iban-1', 'badge-iban-1')"
+                    class="copy-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4A559]/60"
+                    aria-label="Garanti Bankası IBAN Numarasını Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-brand font-bold uppercase tracking-wider bg-[#D4A559]/15 text-[#E8C47E] border border-[#D4A559]/30">
+                                GARANTİ BANKASI • IBAN
+                            </span>
+                            <span id="badge-iban-1" class="hidden text-[11px] font-bold text-[#070605] bg-[#E8C47E] px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block font-mono text-[13.5px] sm:text-[15px] font-semibold text-[#F6EFE2] tracking-tight break-all group-hover:text-white transition-colors">
+                            TR49 0006 2001 0050 0006 8886 04
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-[#14110C] border border-[#D4A559]/35 group-hover:border-[#D4A559] group-hover:bg-[#D4A559] flex items-center justify-center text-[#D4A559] group-hover:text-[#070605] transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+            </section>
+
+            <!-- Dekoratif Altın Yaprak/Elmas Ayırıcı Çizgi -->
+            <div class="my-5 flex items-center gap-3">
+                <div class="gold-line flex-1"></div>
+                <svg class="w-4 h-4 text-[#D4A559] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+                <div class="gold-line flex-1"></div>
+            </div>
+
+            <!-- ==================== 2. ALICI: BAHETTİN AKAY (TEB) ==================== -->
+            <section aria-label="2. Hesap Bilgileri - Bahettin Akay" class="flex flex-col gap-2.5">
+                
+                <!-- Üstte Kopyalanabilir Alıcı Adı: BAHETTİN AKAY -->
+                <button 
+                    type="button"
+                    id="btn-name-2"
+                    onclick="handleCopy('BAHETTİN AKAY', 'Alıcı adı (Bahettin Akay) kopyalandı', 'btn-name-2', 'badge-name-2')"
+                    class="copy-box recipient-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4A559]/60"
+                    aria-label="Alıcı Adı Soyadı Bahettin Akay Bilgisini Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A559]">
+                                ALICI AD SOYAD
+                            </span>
+                            <span id="badge-name-2" class="hidden text-[11px] font-bold text-[#070605] bg-[#E8C47E] px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block text-base sm:text-[17px] font-bold text-[#F6EFE2] tracking-wide group-hover:text-white transition-colors">
+                            BAHETTİN AKAY
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-[#14110C] border border-[#D4A559]/35 group-hover:border-[#D4A559] group-hover:bg-[#D4A559] flex items-center justify-center text-[#D4A559] group-hover:text-[#070605] transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- Altta Kopyalanabilir TEB IBAN -->
+                <button 
+                    type="button"
+                    id="btn-iban-2"
+                    onclick="handleCopy('TR110003200000000086799688', 'TEB IBAN kopyalandı', 'btn-iban-2', 'badge-iban-2')"
+                    class="copy-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4A559]/60"
+                    aria-label="TEB IBAN Numarasını Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-brand font-bold uppercase tracking-wider bg-[#D4A559]/15 text-[#E8C47E] border border-[#D4A559]/30">
+                                TEB • IBAN
+                            </span>
+                            <span id="badge-iban-2" class="hidden text-[11px] font-bold text-[#070605] bg-[#E8C47E] px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block font-mono text-[13.5px] sm:text-[15px] font-semibold text-[#F6EFE2] tracking-tight break-all group-hover:text-white transition-colors">
+                            TR11 0003 2000 0000 0086 7996 88
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-[#14110C] border border-[#D4A559]/35 group-hover:border-[#D4A559] group-hover:bg-[#D4A559] flex items-center justify-center text-[#D4A559] group-hover:text-[#070605] transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+            </section>
+
+            <!-- Alt Bilgilendirme Satırı -->
+            <div class="mt-5 pt-3.5 border-t border-[#D4A559]/20 text-center">
+                <p class="text-[11px] text-[#F6EFE2]/60">
+                    IBAN numarasına dokunduğunuzda banka uygulamaları için <strong class="font-semibold text-[#E8C47E]">boşluksuz</strong> kopyalanır.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alt Kısım Altın Çerçeveli Toast Bildirimi -->
+    <div 
+        id="toast" 
+        role="status" 
+        aria-live="polite"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none transition-all duration-300 ease-out z-50 bg-[#0F0D0A]/95 backdrop-blur-md text-[#F6EFE2] text-sm font-medium px-5 py-3 rounded-full border border-[#D4A559]/75 shadow-[0_14px_34px_rgba(0,0,0,0.85),0_0_22px_rgba(212,165,89,0.28)] flex items-center gap-2.5 whitespace-nowrap"
+    >
+        <span class="w-5 h-5 rounded-full bg-[#D4A559] flex items-center justify-center text-[#070605] shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </span>
+        <span id="toast-message" class="tracking-wide">Kopyalandı</span>
+    </div>
+
+    <script>
+        let toastTimer = null;
+        const badgeTimers = {};
+
+        /**
+         * Tıklanan bilgiyi panoya kopyalar ve kutu içi rozet ile alt toast bildirimini tetikler.
+         */
+        function handleCopy(textToCopy, toastText, boxId, badgeId) {
+            copyToClipboard(textToCopy);
+            triggerBoxFeedback(boxId, badgeId);
+            showGoldToast(toastText);
+        }
+
+        /**
+         * Tüm tarayıcılar, mobil cihazlar ve WebView/iFrame ortamları için uyumlu pano kopyalama
+         */
+        function copyToClipboard(text) {
+            try {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                textArea.style.top = '0';
+                document.body.appendChild(textArea);
+                
+                textArea.focus();
+                textArea.select();
+                textArea.setSelectionRange(0, 99999);
+                
+                const copied = document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                if (!copied && navigator.clipboard) {
+                    navigator.clipboard.writeText(text);
+                }
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).catch(e => console.error('Kopyalama hatası:', e));
+                }
+            }
+        }
+
+        /**
+         * Tıklanan kutunun içinde altın 'Kopyalandı ✓' rozetini gösterir
+         */
+        function triggerBoxFeedback(boxId, badgeId) {
+            const box = document.getElementById(boxId);
+            const badge = document.getElementById(badgeId);
+            if (!box || !badge) return;
+
+            box.classList.add('copied-active');
+            badge.classList.remove('hidden');
+
+            if (badgeTimers[boxId]) {
+                clearTimeout(badgeTimers[boxId]);
+            }
+
+            badgeTimers[boxId] = setTimeout(() => {
+                box.classList.remove('copied-active');
+                badge.classList.add('hidden');
+            }, 1800);
+        }
+
+        /**
+         * Alt kısımda altın vurgulu bildirim çubuğunu gösterir
+         */
+        function showGoldToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-6');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) {
+                clearTimeout(toastTimer);
+            }
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-6');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
